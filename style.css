@@ -1,0 +1,86 @@
+:root{
+  --bg1:#ffd9e6; --bg2:#ffeccf; --ink:#4a1d38; --muted:#8a5570; --card:rgba(255,255,255,.65);
+  --pink:#ff6f9f; --pink2:#ffa3c3; --icing:#fff7fb; --gold:#ffc83d; --plate:#ffffff; --shadow:rgba(120,30,80,.28);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg1:#2b1033; --bg2:#0f1a47; --ink:#ffe8f1; --muted:#dfaec6; --card:rgba(255,255,255,.08);
+    --plate:#e8dce6; --shadow:rgba(0,0,0,.55); color-scheme:dark;
+  }
+}
+
+:root[data-theme="dark"]{
+  --bg1:#2b1033; --bg2:#0f1a47; --ink:#ffe8f1; --muted:#dfaec6; --card:rgba(255,255,255,.08);
+  --plate:#e8dce6; --shadow:rgba(0,0,0,.55); color-scheme:dark;
+}
+
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+
+body{
+  margin:0;height:100%;overflow-x:hidden;overflow-y:auto;display:flex;
+  font-family:"Nunito",system-ui,sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2));background-color:var(--bg1);
+}
+
+h1,h2{font-family:"Pacifico","Brush Script MT",cursive;font-weight:400;line-height:1.25;margin:0 0 10px}
+h1{font-size:clamp(2rem,8vw,2.8rem)} h2{font-size:clamp(1.7rem,7vw,2.4rem)}
+p{margin:0 0 14px;line-height:1.6;color:var(--muted);max-width:34ch}
+.stage{display:none;flex-direction:column;align-items:center;text-align:center;padding:28px 20px;margin:auto;width:100%;max-width:520px}
+.stage.on{display:flex;animation:fade .6s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* gift box */
+.gift{all:unset;cursor:pointer;position:relative;display:block;width:220px;height:230px;margin:26px auto 8px;animation:bob 2.2s ease-in-out infinite}
+.gift:focus-visible{outline:3px solid var(--gold);outline-offset:10px;border-radius:14px}
+.gift span{display:block;position:absolute}
+.gbody{bottom:0;left:15px;width:190px;height:140px;background:linear-gradient(135deg,var(--pink2),var(--pink));border-radius:0 0 14px 14px;box-shadow:0 20px 30px var(--shadow)}
+.gbody::before,.glid::before{content:"";position:absolute;left:50%;margin-left:-16px;top:0;bottom:0;width:32px;background:var(--gold)}
+.glid{bottom:128px;left:5px;width:210px;height:56px;background:linear-gradient(135deg,#ff8db3,#ff5f94);border-radius:12px;transition:transform .8s cubic-bezier(.3,1.5,.5,1) .45s,opacity .5s .85s;z-index:2}
+.bow{left:50%;top:-30px;width:0;height:0}
+.bow::before,.bow::after{content:"";position:absolute;top:0;width:48px;height:34px;border:9px solid var(--gold);border-radius:50%}
+.bow::before{left:-50px;transform:rotate(-24deg)} .bow::after{left:2px;transform:rotate(24deg)}
+.glow{left:50%;bottom:90px;width:200px;height:200px;margin-left:-100px;border-radius:50%;background:radial-gradient(circle,#fff8c9,transparent 68%);opacity:0;transform:scale(.3);transition:all .8s .5s;z-index:1}
+.gift.open{animation:shake .5s}
+.gift.open .glid{transform:translateY(-120px) rotate(-16deg);opacity:0}
+.gift.open .glow{opacity:1;transform:scale(1.8)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes shake{20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}}
+.tap{font-weight:700;color:var(--ink);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+
+/* cake */
+.cake{position:relative;width:240px;height:270px;margin:18px auto 10px;cursor:pointer;animation:rise .9s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(50px) scale(.6)}to{opacity:1;transform:none}}
+.plate{position:absolute;bottom:0;left:-24px;width:288px;height:20px;border-radius:50%;background:var(--plate);box-shadow:0 12px 22px var(--shadow)}
+.tier{position:absolute;border-radius:14px}
+.tier::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:var(--icing);border-radius:14px 14px 0 0}
+.tier::after{content:"";position:absolute;left:0;right:0;top:15px;height:16px;background:radial-gradient(circle at 50% 0,var(--icing) 11px,transparent 12px) 0 0/24px 16px repeat-x}
+.t1{width:240px;height:96px;bottom:12px;left:0;background:linear-gradient(var(--pink2),var(--pink))}
+.t2{width:170px;height:76px;bottom:104px;left:35px;background:linear-gradient(#ffc9a8,#ff9f7a)}
+.candles{position:absolute;bottom:178px;left:0;right:0;display:flex;justify-content:center;gap:30px}
+.candle{position:relative;width:10px;height:46px;border-radius:3px;background:repeating-linear-gradient(135deg,#fff 0 6px,#6fc6ff 6px 12px)}
+.candle::before{content:"";position:absolute;left:4px;top:-5px;width:2px;height:6px;background:#3a2a2a}
+.fw{position:absolute;left:50%;bottom:100%;width:14px;height:28px;margin:0 0 5px -7px;transform-origin:50% 100%;
+  transform:rotate(calc(var(--wind,0)*28deg)) scaleY(calc(1 - var(--wind,0)*.35));transition:opacity .25s,scale .25s}
+.flame{display:block;width:100%;height:100%;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;transform-origin:50% 100%;
+  background:radial-gradient(ellipse at 50% 72%,#fffbd0 0,#ffd23f 42%,#ff7a2a 100%);
+  box-shadow:0 0 18px 7px rgba(255,170,50,.55);animation:flick .16s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.08) rotate(3deg)}}
+.out .fw{opacity:0;scale:0}
+.smoke{position:absolute;left:50%;bottom:100%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:rgba(210,210,222,.8);filter:blur(4px);animation:smoke 1.8s ease-out forwards}
+@keyframes smoke{to{transform:translate(var(--dx),-80px) scale(3.2);opacity:0}}
+
+.btn{font:700 1rem "Nunito",sans-serif;color:#fff;background:linear-gradient(135deg,var(--pink),#ff4f86);border:0;border-radius:999px;padding:13px 26px;cursor:pointer;box-shadow:0 10px 20px var(--shadow)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:none;border:2px solid var(--pink)}
+.hint{font-size:.92rem;margin:12px 0 0}
+.note{font-size:1.08rem;color:var(--ink)}
+.from{font-family:"Pacifico",cursive;font-size:1.3rem;color:var(--pink);margin:4px 0 18px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

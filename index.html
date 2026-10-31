@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Sannah Helwah, my Mom!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <section class="stage on" id="s1">
+      <h1>Hi, <span class="nm">Mom</span>!</h1>
+      <p>I made you a little surprise. Open the gift box to see it.</p>
+      <button class="gift" id="gift" aria-label="Open the gift box">
+        <span class="glow"></span>
+        <span class="glid"><span class="bow"></span></span>
+        <span class="gbody"></span>
+      </button>
+      <p class="tap">Tap the box to open it</p>
+    </section>
+
+    <section class="stage" id="s2">
+      <div id="ask">
+        <h2>Sannah Helwah, <span class="nm">Mom</span></h2>
+        <p style="margin-inline:auto">Make a heartfelt du'a, trust Allah's plan, and welcome another beautiful year of His blessings. Ameen.</p>
+      </div>
+      <div class="cake" id="cake" role="button" tabindex="0" aria-label="Birthday cake with three candles. Activate to blow them out.">
+        <div class="candles">
+          <div class="candle"><span class="fw"><i class="flame"></i></span></div>
+          <div class="candle"><span class="fw"><i class="flame"></i></span></div>
+          <div class="candle"><span class="fw"><i class="flame"></i></span></div>
+        </div>
+        <div class="tier t2"></div>
+        <div class="tier t1"></div>
+        <div class="plate"></div>
+      </div>
+      <div id="act">
+        <button class="btn" id="mic">Blow into the microphone</button>
+        <p class="hint" id="hint" style="margin-inline:auto">Or tap the cake to blow out the candles.</p>
+      </div>
+      <div id="msg" hidden>
+        <h2>Sannah Helwah, <span class="nm">Mom</span>!</h2>
+        <p class="note" style="margin-inline:auto">Thank you for every sacrifice, every prayer and every hug. May this year bring you good health, peace and all the happiness you have given me.</p>
+        <p class="from">I love you, <span class="nm">Mom</span> ❤</p>
+        <button class="btn ghost" id="again">Light the candles again</button>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+
+  </body>
+</html>
